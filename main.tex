@@ -1,0 +1,124 @@
+\documentclass[10pt,a4paper]{article}
+
+% --- PACKAGES ---
+\usepackage[left=0.75in,right=0.75in,top=0.6in,bottom=0.6in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fontawesome5}
+\usepackage{paracol}
+\usepackage{tcolorbox}
+
+% --- COLOR PALETTE ---
+\definecolor{header-navy}{RGB}{44, 62, 80}
+\definecolor{line-gray}{RGB}{210, 210, 210}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% --- SECTION FORMATTING ---
+\titleformat{\section}{\large\bfseries\itshape\color{header-navy}}{}{0em}{}[\color{line-gray}\titlerule]
+\titlespacing{\section}{0pt}{18pt}{8pt} 
+
+% --- CUSTOM LISTS ---
+\setlist[itemize]{leftmargin=1.5em, itemsep=6pt, topsep=2pt}
+
+\begin{document}
+
+% --- HEADER BLOCK ---
+\begin{tcolorbox}[colback=header-navy, colframe=header-navy, arc=0pt, outer arc=0pt, top=18pt, bottom=18pt]
+    \centering
+    {\fontsize{28}{30}\selectfont \textbf{\textit{\color{white} YOUR NAME}}} \\
+    \vspace{6pt}
+    {\large \color{white!90} Professional Title \quad | \quad Specific Industry/Role Focus}
+\end{tcolorbox}
+
+% Precise gap between header and content
+\vspace{8pt} 
+
+\columnratio{0.60}
+\begin{paracol}{2}
+
+% --- LEFT COLUMN ---
+
+\section{Profile}
+{\small Professional and results-driven individual specializing in [Industry/Specialization]. Proven track record of identifying [Key Achievement 1] and [Key Achievement 2]. Seeking a [Role Title] to apply expertise in [Skill A] and [Skill B] within enterprise environments.}
+
+\section{Professional Experience}
+\textbf{Role Title / Position} \hfill \textit{MM/YYYY -- Current} \\
+\textit{Company Name / Platform}
+\begin{itemize}
+    \item Discovered and reported over [X] vulnerabilities or key metrics, specializing in [Category A], [Category B], and [Category C].
+    \item Earned industry-standard acknowledgments and listings for high-impact contributions and responsible disclosures.
+    \item Developed Proof-of-Concept (PoC) scripts and automated workflows to increase efficiency in [Process Name].
+    \item Engineered custom data pipelines using [Language/Tool] to monitor large-scale infrastructures and assets.
+\end{itemize}
+
+\section{Technical Projects \& Research}
+\textbf{Project Name / Technical Blog | \href{https://example.com}{link-to-project.com}}
+\begin{itemize}
+    \item \textbf{Subject Area A:} Authored technical articles on high-impact [Topic], focusing on [Specific Methodology].
+    \item \textbf{Subject Area B:} Documented comprehensive frameworks to maximize [Efficiency/Discovery] in [Domain].
+    \item \textbf{Subject Area C:} Published research on [Advanced Topic] and [Specific implementation] bypasses or improvements.
+\end{itemize}
+
+\section{Hands-on Training}
+\begin{itemize}
+    \item \textbf{Learning Platform A:} Advanced labs and practical exercises covering [Skill 1] and [Skill 2].
+    \item \textbf{Learning Platform B:} Completed professional courses focused on [Fundamental Skill] and [Advanced Skill].
+    \item \textbf{Learning Platform C:} Established a strong baseline in [Theory/Field] through specialized learning paths.
+\end{itemize}
+
+% --- RIGHT COLUMN (SIDEBAR) ---
+\switchcolumn
+
+% Shift sidebar content further right for proper gutter balance
+\begin{flushright}
+\begin{minipage}{0.85\columnwidth}
+
+\section{Contact}
+{\small
+\faEnvelope\ \href{mailto:email@example.com}{email@example.com} \\
+\vspace{6pt}
+\faPhone\ +00 0000000000 \\
+\vspace{6pt}
+\faMapMarker\ City, Country \\
+\vspace{6pt}
+\faLinkedin\ \href{https://linkedin.com/in/username}{in/username} \\
+\vspace{6pt}
+\faGlobe\ \href{https://example.com}{portfolio-website.com}
+}
+
+\vspace{12pt}
+
+\section{Core Skills}
+\begin{itemize}[leftmargin=10pt]
+    \item Skill Category 1
+    \item Skill Category 2
+    \item Skill Category 3
+    \item Skill Category 4
+    \item Skill Category 5
+\end{itemize}
+
+\section{Education}
+\textbf{Degree Name} (Expected MM/YYYY) \\
+University/Institution Name \\
+\textit{Primary Focus/Department}
+
+\vspace{10pt}
+\textbf{Secondary Certification/Education} (YYYY) \\
+School Name/Institution \\
+\textit{Field of Study}
+
+\section{Certifications}
+\begin{itemize}[leftmargin=10pt]
+    \item Professional Certification 1
+    \item Professional Certification 2
+\end{itemize}
+
+\end{minipage}
+\end{flushright}
+
+\end{paracol}
+\end{document}
