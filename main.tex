@@ -1,98 +1,131 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 
 % ── PACKAGES ────────────────────────────────────────────────
-\usepackage[left=0.6in,right=0.6in,top=0.5in,bottom=0.5in]{geometry}
+\usepackage[left=0.6in,right=0.6in,top=0.32in,bottom=0.32in]{geometry}
+\usepackage{microtype}
 \usepackage{palatino}
 \usepackage{enumitem}
 \usepackage{hyperref}
-\usepackage{xcolor}
+\usepackage[dvipsnames,svgnames,x11names]{xcolor}
 \usepackage{titlesec}
 
 % ── COLORS ──────────────────────────────────────────────────
-\definecolor{navy}{RGB}{18, 44, 72}
-\definecolor{rule-color}{RGB}{26, 82, 118}
-\definecolor{text-main}{RGB}{30, 30, 30}
-\definecolor{link}{RGB}{26, 82, 118}
+\definecolor{navyblue}{RGB}{18, 44, 72}
+\definecolor{myblue}{RGB}{26, 82, 118}
+\definecolor{textmain}{RGB}{30, 30, 30}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\hypersetup{colorlinks=true, urlcolor=link}
+\linespread{0.96}
+\hypersetup{colorlinks=true, urlcolor=myblue, pdftitle={Your Name - Resume}, pdfauthor={Your Name}}
 
 % ── SECTION HEADERS ─────────────────────────────────────────
+% NOTE: kept \uppercase for VISUAL display only. ATS parsers read the
+% underlying text content, not the rendered case, so this does not
+% hurt parsing. Section header TEXT itself uses standard ATS-friendly
+% words (Experience, Education, Skills) rather than stylized labels.
 \titleformat{\section}{%
-  \large\bfseries\color{navy}\uppercase%
-}{}{0em}{}[{\color{rule-color}\vspace{1pt}\hrule height 1.1pt}]
-\titlespacing{\section}{0pt}{12pt}{8pt}
+  \large\bfseries\color{navyblue}\uppercase%
+}{}{0em}{}[{\color[RGB]{26,82,118}\vspace{1pt}\hrule height 1.1pt}]
+\titlespacing{\section}{0pt}{7pt}{3pt}
 
 % ── BULLET LISTS ────────────────────────────────────────────
+% NOTE: uses \textbullet (a real Unicode bullet glyph), not a custom
+% dingbat/symbol font substitution — this keeps bullets machine-readable
+% by ATS parsers instead of rendering as blank/garbled characters.
 \setlist[itemize]{
   leftmargin=1.2em,
-  itemsep=3pt,
-  topsep=2pt,
-  label={\small\textcolor{rule-color}{$\bullet$}}
+  itemsep=1.5pt,
+  topsep=1pt,
+  label={\small\color[RGB]{26,82,118}\textbullet}
 }
 
 \begin{document}
 
 % ── HEADER ──────────────────────────────────────────────────
+% Keep the title line role-specific and honest — only list what your
+% Experience section can actually back up. Don't add a specialty here
+% that isn't demonstrated below; it creates a mismatch reviewers notice
+% in the first few seconds.
 \begin{center}
-    {\fontsize{24}{26}\selectfont\bfseries\color{navy} [FULL NAME]} \\ \vspace{6pt}
-    {\small [Professional Title/Headline] \enspace$\cdot$\enspace [Area of Expertise]} \\ \vspace{4pt}
-    {\footnotesize 
-    \href{mailto:email@address.com}{email@address.com} \enspace$\cdot$\enspace 
-    [Phone Number] \enspace$\cdot$\enspace 
-    \href{https://linkedin.com/in/username}{LinkedIn} \enspace$\cdot$\enspace 
-    \href{https://portfolio-url.com}{Portfolio}
+    {\fontsize{21}{23}\selectfont\bfseries\color{navyblue} YOUR NAME} \\ \vspace{3pt}
+    {\small Your Title / Primary Role \enspace$\cdot$\enspace Your Secondary Specialty} \\ \vspace{2pt}
+    {\footnotesize
+    \href{mailto:you@email.com}{you@email.com} \enspace$\cdot$\enspace
+    +XXX XXXXXXXXXX \enspace$\cdot$\enspace
+    \href{https://www.linkedin.com/in/your-profile}{LinkedIn} \enspace$\cdot$\enspace
+    \href{https://yourwebsite.com}{yourwebsite.com}
     }
 \end{center}
 
-% ── PROFESSIONAL SUMMARY ────────────────────────────────────
+% ── SUMMARY ─────────────────────────────────────────────────
 \section{Summary}
-{\small [A brief 3-4 sentence paragraph highlighting your years of experience, core specializations, and most significant career or academic achievements. Keep it focused on the value you provide to a potential employer.]}
+{\small
+One to three sentences: your role/title, years of experience, the scale or scope of your work (programs, projects, systems), and your single strongest credential or outcome. End with one honest sentence about a skill you're actively building, clearly framed as in-progress rather than mastered.
+}
+\vspace{-2pt}
 
-% ── TECHNICAL SKILLS ─────────────────────────────────────
+% ── TECHNICAL SKILLS ────────────────────────────────────────
+% Group skills into labeled categories rather than one long unsorted
+% list — this is both more scannable for a human and more reliably
+% keyword-matched by ATS parsers (exact tool/framework names help).
+% Only include tools/frameworks you can defend in an interview.
 \section{Technical Skills}
 \begin{itemize}
-    \item \textbf{[Category 1]:} [Skill A], [Skill B], [Skill C], [Skill D], [Skill E].
-    \item \textbf{[Category 2]:} [Methodology A], [Methodology B], [Standard A], [Framework B].
-    \item \textbf{[Category 3]:} [Tool A], [Tool B], [Software C], [Technology D].
-    \item \textbf{[Category 4]:} [Language A], [System B], [Platform C].
+    \item \textbf{Category One:} Skill, Skill, Skill, Skill, Skill.
+    \item \textbf{Category Two:} Skill, Skill, Skill, Skill.
+    \item \textbf{Standards \& Frameworks:} Framework, Framework, Framework.
+    \item \textbf{Methodologies:} Methodology, Methodology, Methodology.
+    \item \textbf{Toolset:} Tool, Tool, Tool, Tool. \textbf{Infrastructure:} OS/Platform, Tool.
 \end{itemize}
 
-% ── EXPERIENCE ───────────────────────────────────────────
-\section{Professional Experience}
+% ── EXPERIENCE ───────────────────────────────────────────────
+% Every bullet: Google XYZ formula — "Accomplished X, measured by Y,
+% by doing Z." Start with a strong verb (never "Responsible for" or
+% "Helped with"). Cap each bullet at 1-2 lines. Order bullets by
+% impact, not chronology. Use real numbers — if you don't have one,
+% mark it [FILL IN] and replace before submitting; never submit with
+% a placeholder still showing.
+\section{Experience}
 
-\textbf{[Job Title / Role]} \hfill [Start Date] – [End Date/Present] \\
-\textit{[Organization/Company Name] \enspace$\cdot$\enspace [Location (Optional)]}
+\textbf{Job Title} \hfill Month Year -- Present \\
+\textit{Company / Program / Platform Name}
 \begin{itemize}
-    \item [Action Verb] [Task/Project] resulting in [Quantifiable Metric or Business Outcome].
-    \item [Action Verb] [Tool/Skill] to [Solve Problem/Improve Efficiency].
-    \item Led [Project Name] involving [Number] stakeholders/team members to achieve [Goal].
-    \item Collaborated with [Department Name] to [Improve Process] and reduce [Cost/Risk/Time].
-    \item [Additional accomplishment focusing on a specific responsibility or technical skill].
+    \item Accomplished [X — your strongest, most quantified result] by doing [Z — the method], measured by [Y — the number].
+    \item Accomplished [result] by doing [method], measured by [number or outcome].
+    \item Accomplished [result] by doing [method], measured by [number or outcome].
 \end{itemize}
 
-\textbf{[Previous Job Title]} \hfill [Start Date] – [End Date] \\
-\textit{[Previous Organization Name]}
+% ── SECONDARY PROJECT / LEARNING SECTION ────────────────────
+% If you're building a skill that isn't yet backed by paid/production
+% work, it's fine to include it — but label it honestly (e.g. "Self-
+% Directed Lab", "Personal Project", "Coursework") so it can't be
+% mistaken for professional experience. This protects your credibility
+% far more than omitting it or blending it into your main experience.
+\section{Project Name --- Self-Directed / Personal}
+\textit{Personal project environment} \\
+\textit{\footnotesize Tool $\cdot$ Tool $\cdot$ Tool $\cdot$ Tool}
+
 \begin{itemize}
-    \item [Action Verb] [Responsibility] and managed [Asset/Budget/Team].
-    \item Developed [Solution] for [Problem] which led to [Benefit].
+    \item Did [task] by using [tool/method], resulting in [outcome or what you learned].
+    \item Did [task] by using [tool/method], resulting in [outcome or what you learned].
 \end{itemize}
 
-% ── PROJECTS / RESEARCH ──────────────────────────────
-\section{Key Projects \& Research}
+% ── EDUCATION ───────────────────────────────────────────────
+% Only list certifications you've completed. An unfinished flagship
+% cert next to a specialized job title draws attention to the gap
+% more than it helps — omit until passed, or track separately.
+\section{Education \& Certifications}
 \begin{itemize}
-    \item \textbf{[Project/Research Title]:} [Brief 1-sentence description of the goal and the technology used to achieve it].
-    \item \textbf{[Project/Research Title]:} [Brief 1-sentence description focusing on the specific outcome or recognition received].
+    \item \textbf{Degree Name:} University Name, Location (Expected/Completed Year)
+    \item \textbf{Certifications:} Cert Name \enspace$\cdot$\enspace Cert Name
 \end{itemize}
 
-% ── EDUCATION & RECOGNITION ────────────────────────────────
-\section{Education \& Recognition}
+% ── RECOGNITION ─────────────────────────────────────────────
+\section{Recognition \& Publications}
 \begin{itemize}
-    \item \textbf{[Degree Name]:} [University Name] \hfill Expected [Year]
-    \item \textbf{Honors \& Awards:} [Award Name], [Scholarship], [Honor Society], [Hall of Fame Recognition].
-    \item \textbf{Certifications:} [Certification 1], [Certification 2], [Certification 3 (In-Progress)].
-    \item \textbf{Technical Interests:} [Interest 1], [Interest 2], [Topic for ongoing study].
+    \item \textbf{Recognition Type:} Brief description of what you were recognized for and by whom.
+    \item \textbf{Publications/Writing:} What you've published, where, and what topics it covers.
 \end{itemize}
 
 \end{document}
